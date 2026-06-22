@@ -1,0 +1,320 @@
+@font-face {
+  font-family: "font";
+  src: url(../fonts/vazir/Vazir-Medium-FD-WOL.ttf) format("truetype");
+}
+@font-face {
+  font-family: "font-bold";
+  src: url(../fonts/YekanBakh-Boldt.ttf) format("truetype");
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 10px;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  display: block;
+  outline: none;
+  font-size: inherit;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0b0b2b, #1b2735 70%, #090a0f);
+  overflow: hidden;
+  font-size: 1.6rem;
+  font-family: "font";
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stars {
+  width: 1px;
+  height: 1px;
+  position: fixed;
+  background: white;
+  box-shadow:
+    2vw 5vh 2px white,
+    10vw 8vh 2px white,
+    15vw 15vh 1px white,
+    22vw 22vh 1px white,
+    28vw 12vh 2px white,
+    32vw 32vh 1px white,
+    38vw 18vh 2px white,
+    42vw 35vh 1px white,
+    48vw 25vh 2px white,
+    53vw 42vh 1px white,
+    58vw 15vh 2px white,
+    63vw 38vh 1px white,
+    68vw 28vh 2px white,
+    73vw 45vh 1px white,
+    78vw 32vh 2px white,
+    83vw 48vh 1px white,
+    88vw 20vh 2px white,
+    93vw 52vh 1px white,
+    98vw 35vh 2px white,
+    5vw 60vh 1px white,
+    12vw 65vh 2px white,
+    18vw 72vh 1px white,
+    25vw 78vh 2px white,
+    30vw 85vh 1px white,
+    35vw 68vh 2px white,
+    40vw 82vh 1px white,
+    45vw 92vh 2px white,
+    50vw 75vh 1px white,
+    55vw 88vh 2px white,
+    60vw 95vh 1px white,
+    65vw 72vh 2px white,
+    70vw 85vh 1px white,
+    75vw 78vh 2px white,
+    80vw 92vh 1px white,
+    85vw 82vh 2px white,
+    90vw 88vh 1px white,
+    95vw 75vh 2px white;
+  animation: twinkle 8s infinite linear;
+}
+
+.shooting-star {
+  position: fixed;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 3s infinite ease-in;
+}
+
+.shooting-star:nth-child(1) {
+  top: 20%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: -100px;
+  animation-delay: 1s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 50%;
+  left: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(50vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Additional twinkling stars with different animation timing */
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: white;
+  box-shadow:
+    8vw 12vh 2px white,
+    16vw 18vh 1px white,
+    24vw 25vh 2px white,
+    33vw 15vh 1px white,
+    41vw 28vh 2px white,
+    49vw 35vh 1px white,
+    57vw 22vh 2px white,
+    65vw 42vh 1px white,
+    73vw 28vh 2px white,
+    81vw 48vh 1px white,
+    89vw 32vh 2px white,
+    97vw 45vh 1px white,
+    3vw 68vh 2px white,
+    11vw 75vh 1px white,
+    19vw 82vh 2px white,
+    27vw 88vh 1px white,
+    35vw 72vh 2px white,
+    43vw 85vh 1px white,
+    51vw 92vh 2px white,
+    59vw 78vh 1px white;
+  animation: twinkle 6s infinite linear reverse;
+}
+
+.hidden {
+  display: none !important;
+}
+.container {
+  background-color: #faf3e0;
+  width: 60rem;
+  border-radius: 2rem;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.5);
+  margin: 0 1rem;
+}
+.inner-container {
+  margin: 3rem 5rem 1.6rem;
+}
+.question-title {
+  text-align: center;
+  font-family: "font-bold";
+  font-size: 2.4rem;
+  color: #1e212d;
+}
+.main {
+  margin: 1.6rem 0 2.4rem 0;
+}
+.questions-num {
+  color: #616161;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.option {
+  display: flex;
+  align-items: center;
+  background-color: #eabf9f;
+  margin-bottom: 1rem;
+  padding: 1rem 0.8rem;
+  border-radius: 1rem;
+}
+.option-title {
+  margin-right: 1rem;
+  color: #212121;
+  font-size: 1.6rem;
+}
+input[type="radio"] {
+  accent-color: #b68973;
+}
+.questions-btns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.result-btn {
+  background-color: #b68973;
+  text-align: center;
+  width: 100%;
+  border-radius: 0.6rem;
+  padding: 0.8rem 0;
+  color: #1e212d;
+  font-weight: 700;
+}
+.next-btn {
+  background-color: #b68973;
+  text-align: center;
+  width: 100%;
+  border-radius: 0.6rem;
+  padding: 0.8rem 0;
+  color: #1e212d;
+  font-weight: 700;
+}
+
+/* ? modal-screen */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-screen {
+  background-color: #eabf9f;
+  width: 45rem;
+  padding: 2rem 4rem;
+  border-radius: 2rem;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.5);
+  color: #1e212d;
+  margin: 0 1rem;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.6px solid #faf3e0;
+  padding-bottom: 0.6rem;
+  margin-bottom: 4rem;
+}
+.modal-x-btn {
+  color: #1e212d;
+}
+.modal-main {
+  border-bottom: 1.6px solid #faf3e0;
+  padding-bottom: 4rem;
+}
+.result-card {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.quiz-result {
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.1);
+}
+.good {
+  background-color: green;
+}
+.bad {
+  background-color: red;
+}
+.ok {
+  background-color: rgb(255, 187, 0);
+}
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+.cancel-btn {
+  background-color: #b68973;
+  border-radius: 0.6rem;
+  padding: 0.2rem 1rem;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.1);
+  color: #1e212d;
+  transition: all 250ms ease-in-out 5ms;
+}
+.retry-btn {
+  background-color: #b68973;
+  border-radius: 0.6rem;
+  padding: 0.2rem 1rem;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.1);
+  color: #1e212d;
+  transition: all 250ms ease-in-out 5ms;
+}
+.cancel-btn:hover {
+  background-color: #b68973a5;
+}
+.retry-btn:hover {
+  background-color: #b68973a5;
+}

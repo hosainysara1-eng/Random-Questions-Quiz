@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body onload="loadQuestions()">
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+    <!-- ? codes -->
+    <div class="container">
+      <div class="inner-container">
+        <section class="header">
+          <p class="question-title"></p>
+        </section>
+        <section class="main">
+          <p class="questions-num">
+            پرسش <span class="update-num"> </span> از
+            <span class="total-num"> </span>
+          </p>
+          <div class="questions-options">
+            <div class="option">
+              <input type="radio" id="option-1" name="answer" />
+              <label for="option-1" class="option-title"> </label>
+            </div>
+            <div class="option">
+              <input type="radio" id="option-2" name="answer" />
+              <label for="option-2" class="option-title"> </label>
+            </div>
+            <div class="option">
+              <input type="radio" id="option-3" name="answer" />
+              <label for="option-3" class="option-title"> </label>
+            </div>
+          </div>
+        </section>
+        <div class="questions-btns">
+          <button class="result-btn hidden">جواب</button>
+          <button class="next-btn">بعدی</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-overlay hidden">
+      <div class="modal-screen">
+        <section class="modal-header">
+          <p class="modal-title">نتیجه پرسشنامه</p>
+          <button class="modal-x-btn">X</button>
+        </section>
+        <section class="modal-main">
+          <div class="result-card">
+            <span>نتیجه :</span>
+            <span class="quiz-result"></span>
+          </div>
+          <div class="final-text-result">
+            شما تونستید <span class="answered-num"></span> سوال از
+            <span class="total-question__num"></span> سوال را درست جواب بدید✌️
+          </div>
+        </section>
+        <section class="modal-footer">
+          <button class="cancel-btn">انصراف</button>
+          <button class="retry-btn">تلاش مجدد</button>
+        </section>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
